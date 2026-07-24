@@ -15,16 +15,31 @@
         <div class="plant"><i></i><i></i><i></i></div>
     </div>
 </section>
-<section class="genre-row" aria-label="Навъҳои китоб">
-    <div class="genre-item"><span class="genre-icon icon-fiction">✦</span><div><strong>Адабиёт</strong><small>Ҳикоя ва романҳо</small></div></div>
-    <div class="genre-item"><span class="genre-icon icon-edu">⌁</span><div><strong>Омӯзиш</strong><small>Дониш барои ҳар рӯз</small></div></div>
-    <div class="genre-item"><span class="genre-icon icon-kids">☼</span><div><strong>Барои кӯдакон</strong><small>Кашфиёти нав</small></div></div>
-    <div class="genre-item"><span class="genre-icon icon-life">♡</span><div><strong>Рушди шахсӣ</strong><small>Илҳом ва таҷриба</small></div></div>
-</section>
 <div class="section-heading">
-    <div><span class="page-eyebrow">Интихоби мо</span><h2 class="mb-0" id="books">Китобҳои тоза</h2></div>
+    <div><span class="page-eyebrow">Интихоби мо</span><h2 class="mb-0" id="books">{{ $categoryId ? 'Китобҳои категория' : 'Китобҳои тоза' }}</h2></div>
     <span class="section-note">Барои хонандагони кунҷков</span>
 </div>
+<form method="GET" action="{{ route('books.index') }}" class="surface-card p-3 mb-4">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-6">
+            <label class="form-label" for="search">Ҷустуҷӯ</label>
+            <input type="search" name="search" id="search" value="{{ $search }}" class="form-control" placeholder="Номи китоб, муаллиф ё тавсиф...">
+        </div>
+        <div class="col-md-4">
+            <label class="form-label" for="category">Категория</label>
+            <select name="category" id="category" class="form-select">
+                <option value="">Ҳамаи категорияҳо</option>
+                @foreach($categories as $category)
+                    <option value="{{ $category->id }}" @selected($categoryId === $category->id)>{{ $category->name }}</option>
+                @endforeach
+            </select>
+        </div>
+        <div class="col-md-2 d-grid"><button class="btn btn-primary">Ҷустуҷӯ</button></div>
+    </div>
+    @if($search !== '' || $categoryId)
+        <div class="mt-2"><a href="{{ route('books.index') }}#books" class="small">Тоза кардани филтрҳо</a></div>
+    @endif
+</form>
 <div class="row g-4">
     @forelse($books as $book)
         <div class="col-sm-6 col-lg-3">
@@ -37,6 +52,9 @@
                 <div class="card-body d-flex flex-column">
                     <h5 class="card-title">{{ $book->title }}</h5>
                     <p class="book-author mb-3">{{ $book->author }}</p>
+                    @if($book->category)
+                        <p class="book-category">{{ $book->category->name }}</p>
+                    @endif
                     <p class="book-price">{{ number_format($book->price, 2) }} сомонӣ</p>
                     <a href="{{ route('books.show', $book) }}" class="btn btn-primary mt-auto">Дидан</a>
                 </div>

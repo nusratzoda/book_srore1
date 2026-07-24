@@ -23,6 +23,18 @@
         <input name="author" class="form-control" value="{{ old('author') }}" required>
     </div>
     <div class="mb-3">
+        <label class="form-label" for="category_id">Категория</label>
+        <select name="category_id" id="category_id" class="form-select" required>
+            <option value="" disabled {{ old('category_id') ? '' : 'selected' }}>Категорияро интихоб кунед</option>
+            @foreach($categories as $category)
+                <option value="{{ $category->id }}" @selected(old('category_id') == $category->id)>{{ $category->name }}</option>
+            @endforeach
+        </select>
+        @if($categories->isEmpty())
+            <div class="form-text text-danger">Пеш аз иловаи китоб, аввал <a href="{{ route('admin.categories.create') }}">категория созед</a>.</div>
+        @endif
+    </div>
+    <div class="mb-3">
         <label class="form-label">Тавсиф</label>
         <textarea name="description" class="form-control" rows="4">{{ old('description') }}</textarea>
     </div>

@@ -31,6 +31,7 @@
 </div>
 <div class="d-flex gap-2">
     <a href="{{ route('admin.books.index') }}" class="btn btn-primary">Идоракунии китобҳо</a>
+    <a href="{{ route('admin.categories.index') }}" class="btn btn-outline-primary">Идоракунии категорияҳо</a>
     <a href="{{ route('admin.users.index') }}" class="btn btn-secondary">Идоракунии корбарон / пуркунии ҳисоб</a>
 </div>
 @endsection

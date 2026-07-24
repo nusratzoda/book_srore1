@@ -3,19 +3,42 @@
 namespace App\Http\Controllers;
 
 use App\Models\Book;
+use App\Models\Category;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 class BookController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $books = Book::where('is_active', true)->latest()->paginate(12);
+        $search = trim((string) $request->query('search', ''));
+        $categoryId = $request->integer('category');
 
-        return view('books.index', compact('books'));
+        $books = Book::query()
+            ->with('category')
+            ->where('is_active', true)
+            ->when($search !== '', function ($query) use ($search) {
+                $query->where(function ($query) use ($search) {
+                    $query->where('title', 'like', "%{$search}%")
+                        ->orWhere('author', 'like', "%{$search}%")
+                        ->orWhere('description', 'like', "%{$search}%");
+                });
+            })
+            ->when($categoryId, fn ($query) => $query->where('category_id', $categoryId))
+            ->latest()
+            ->paginate(12)
+            ->withQueryString();
+
+        $categories = Category::orderBy('name')->get();
+
+        return view('books.index', compact('books', 'categories', 'search', 'categoryId'));
     }
 
     public function show(Book $book)
     {
+        abort_unless($book->is_active || (auth()->check() && auth()->user()->is_admin), 404);
+
+        $book->load('category');
         $hasPurchased = auth()->check() && auth()->user()->hasPurchased($book);
 
         return view('books.show', compact('book', 'hasPurchased'));

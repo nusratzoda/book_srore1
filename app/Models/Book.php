@@ -8,6 +8,7 @@ class Book extends Model
 {
     protected $fillable = [
         'title',
+        'category_id',
         'author',
         'description',
         'price',
@@ -24,5 +25,10 @@ class Book extends Model
     public function purchases()
     {
         return $this->hasMany(Purchase::class);
+    }
+
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
     }
 }

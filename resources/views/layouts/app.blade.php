@@ -51,7 +51,10 @@
 </nav>
 <div class="category-bar">
     <div class="container category-list" aria-label="Навъҳои китоб">
-        <span>Маъруф</span><span>Адабиёт</span><span>Омӯзиш</span><span>Бизнес</span><span>Барои кӯдакон</span><span>Рушди шахсӣ</span>
+        <a class="{{ !request('category') ? 'is-active' : '' }}" href="{{ route('books.index') }}#books">Ҳамаи категорияҳо</a>
+        @foreach($navigationCategories as $category)
+            <a class="{{ (int) request('category') === $category->id ? 'is-active' : '' }}" href="{{ route('books.index', ['category' => $category->id]) }}#books">{{ $category->name }}</a>
+        @endforeach
     </div>
 </div>
 

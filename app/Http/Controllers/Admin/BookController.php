@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Book;
+use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -11,20 +12,23 @@ class BookController extends Controller
 {
     public function index()
     {
-        $books = Book::latest()->paginate(15);
+        $books = Book::with('category')->latest()->paginate(15);
 
         return view('admin.books.index', compact('books'));
     }
 
     public function create()
     {
-        return view('admin.books.create');
+        $categories = Category::orderBy('name')->get();
+
+        return view('admin.books.create', compact('categories'));
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
+            'category_id' => ['required', 'exists:categories,id'],
             'author' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
             'price' => ['required', 'numeric', 'min:0'],
@@ -32,6 +36,7 @@ class BookController extends Controller
             'file' => ['required', 'file', 'mimes:pdf', 'max:51200'],
         ], [
             'required' => 'Ин майдон ҳатмист.',
+            'category_id.exists' => 'Категорияи интихобшуда вуҷуд надорад.',
             'image' => 'Сурат бояд файли расм бошад.',
             'mimes' => 'Файли китоб бояд PDF бошад.',
         ]);
@@ -43,6 +48,7 @@ class BookController extends Controller
 
         Book::create([
             'title' => $validated['title'],
+            'category_id' => $validated['category_id'],
             'author' => $validated['author'],
             'description' => $validated['description'] ?? null,
             'price' => $validated['price'],
@@ -56,18 +62,24 @@ class BookController extends Controller
 
     public function edit(Book $book)
     {
-        return view('admin.books.edit', compact('book'));
+        $categories = Category::orderBy('name')->get();
+
+        return view('admin.books.edit', compact('book', 'categories'));
     }
 
     public function update(Request $request, Book $book)
     {
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
+            'category_id' => ['required', 'exists:categories,id'],
             'author' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
             'price' => ['required', 'numeric', 'min:0'],
             'cover' => ['nullable', 'image', 'max:4096'],
             'file' => ['nullable', 'file', 'mimes:pdf', 'max:51200'],
+        ], [
+            'required' => 'Ин майдон ҳатмист.',
+            'category_id.exists' => 'Категорияи интихобшуда вуҷуд надорад.',
         ]);
 
         if ($request->hasFile('cover')) {

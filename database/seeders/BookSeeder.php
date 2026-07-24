@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Book;
+use App\Models\Category;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Storage;
 
@@ -35,10 +36,17 @@ class BookSeeder extends Seeder
         'Достоне дар бораи муҳаббат, вафо ва мубориза барои адолат.',
     ];
 
+    protected array $categories = [
+        'Адабиёт', 'Омӯзиш', 'Барои кӯдакон', 'Рушди шахсӣ',
+    ];
+
     public function run(): void
     {
         foreach ($this->books as $index => $bookData) {
             $number = $index + 1;
+            $category = Category::firstOrCreate([
+                'name' => $this->categories[$index % count($this->categories)],
+            ]);
 
             $coverPath = $this->makeCover($number, $bookData['title']);
             $filePath = $this->makeDummyPdf($number, $bookData['title']);
@@ -47,6 +55,7 @@ class BookSeeder extends Seeder
                 ['title' => $bookData['title']],
                 [
                     'author' => $bookData['author'],
+                    'category_id' => $category->id,
                     'description' => $this->descriptions[$index % count($this->descriptions)],
                     'price' => $bookData['price'],
                     'cover_path' => $coverPath,

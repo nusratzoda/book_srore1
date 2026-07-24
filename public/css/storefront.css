@@ -8,7 +8,7 @@ body { min-height:100vh; background:linear-gradient(135deg,#f8f5ee 0%,#f3f7f4 52
 .navbar-brand { font-family:'Playfair Display',serif; font-size:1.25rem; letter-spacing:.01em; }
 .nav-balance { color:#dbe8df; font-size:.86rem; }
 .navbar-links { display:flex; align-items:center; gap:1.4rem; margin-right:2rem; }.navbar-links a { position:relative; color:#cbdad3; font-size:.86rem; font-weight:600; text-decoration:none; }.navbar-links a:hover,.navbar-links .is-active { color:#fff; }.navbar-links .is-active:after { content:''; position:absolute; height:2px; right:0; bottom:-8px; left:0; border-radius:2px; background:#efbd68; }
-.category-bar { border-bottom:1px solid #e7e1d5; background:rgba(255,253,248,.84); }.category-list { display:flex; gap:1.8rem; align-items:center; min-height:42px; overflow-x:auto; scrollbar-width:none; }.category-list::-webkit-scrollbar { display:none; }.category-list span { flex:none; color:#5b675f; font-size:.78rem; font-weight:600; white-space:nowrap; }.category-list span:first-child { color:var(--brand); }.category-list span:first-child:before { content:'✦'; margin-right:5px; color:#d39439; }
+.category-bar { border-bottom:1px solid #e7e1d5; background:rgba(255,253,248,.84); }.category-list { display:flex; gap:1.8rem; align-items:center; min-height:42px; overflow-x:auto; scrollbar-width:none; }.category-list::-webkit-scrollbar { display:none; }.category-list a { flex:none; color:#5b675f; font-size:.78rem; font-weight:600; white-space:nowrap; text-decoration:none; }.category-list a:hover,.category-list a.is-active { color:var(--brand); }.category-list a.is-active:before { content:'✦'; margin-right:5px; color:#d39439; }
 .main-shell { max-width:1180px; padding-top:2.75rem; padding-bottom:4.5rem; }
 .page-eyebrow { color:var(--gold); font-size:.75rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
 .page-title, h1, h2, h3, h4 { font-family:'Playfair Display',serif; color:var(--ink); }
@@ -29,6 +29,7 @@ body { min-height:100vh; background:linear-gradient(135deg,#f8f5ee 0%,#f3f7f4 52
 .book-card .card-body { padding:1.25rem; }
 .book-card .card-title { font-family:'Playfair Display',serif; font-size:1.2rem; line-height:1.25; }
 .book-author { color:var(--muted); font-size:.88rem; }
+.book-category { color:var(--brand); font-size:.78rem; font-weight:700; }.book-category a { color:inherit; }
 .book-price { color:var(--brand); font-size:1.05rem; font-weight:700; }
 .btn { border-radius:9px; font-weight:600; padding:.58rem 1rem; transition:all .18s ease; }
 .btn-primary { background:var(--brand); border-color:var(--brand); }.btn-primary:hover,.btn-primary:focus { background:var(--brand-deep); border-color:var(--brand-deep); }

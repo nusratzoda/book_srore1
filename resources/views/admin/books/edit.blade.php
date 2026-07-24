@@ -29,6 +29,15 @@
         <input name="author" class="form-control" value="{{ old('author', $book->author) }}" required>
     </div>
     <div class="mb-3">
+        <label class="form-label" for="category_id">Категория</label>
+        <select name="category_id" id="category_id" class="form-select" required>
+            <option value="" disabled>Категорияро интихоб кунед</option>
+            @foreach($categories as $category)
+                <option value="{{ $category->id }}" @selected(old('category_id', $book->category_id) == $category->id)>{{ $category->name }}</option>
+            @endforeach
+        </select>
+    </div>
+    <div class="mb-3">
         <label class="form-label">Тавсиф</label>
         <textarea name="description" class="form-control" rows="4">{{ old('description', $book->description) }}</textarea>
     </div>

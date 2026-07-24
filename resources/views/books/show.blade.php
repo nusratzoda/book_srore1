@@ -13,6 +13,9 @@
         <span class="page-eyebrow">Китоби электронӣ</span>
         <h1 class="mt-1">{{ $book->title }}</h1>
         <p class="book-author mb-4">Муаллиф: {{ $book->author }}</p>
+        @if($book->category)
+            <p class="book-category mb-3">Категория: <a href="{{ route('books.index', ['category' => $book->category->id]) }}#books">{{ $book->category->name }}</a></p>
+        @endif
         <p class="detail-description">{{ $book->description }}</p>
         <div class="price-display mb-4">{{ number_format($book->price, 2) }} сомонӣ</div>
 
